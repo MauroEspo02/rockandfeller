@@ -1072,3 +1072,75 @@ body.adm {
 .glist li {
   align-items: center;
 }
+
+/* interruttore "Modalità natalizia" (scheda Altro) */
+.xmas-card {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 8px;
+  transition: box-shadow 0.2s;
+}
+.xmas-card.is-on {
+  box-shadow: 0 0 0 2px var(--rosso, #a01915), 0 1px 0 var(--linea);
+  background:
+    repeating-linear-gradient(135deg, #c8102e 0 8px, #fff 8px 16px) top / 100% 6px no-repeat,
+    #fff;
+}
+.xmas-card__hint {
+  margin: 0;
+}
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  min-height: 48px;
+}
+.toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.toggle__track {
+  position: relative;
+  flex: none;
+  width: 58px;
+  height: 34px;
+  border-radius: 999px;
+  background: #cfc8c0;
+  transition: background 0.2s;
+}
+.toggle__knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s;
+}
+.toggle input:checked + .toggle__track {
+  background: var(--verde, #155634);
+}
+.toggle input:checked + .toggle__track .toggle__knob {
+  transform: translateX(24px);
+}
+.toggle input:focus-visible + .toggle__track {
+  outline: 3px solid var(--arancio, #da8910);
+  outline-offset: 2px;
+}
+.toggle input:disabled + .toggle__track {
+  opacity: 0.6;
+}
+.toggle__text {
+  display: grid;
+  gap: 2px;
+  font-size: 16px;
+}
+.toggle__text small {
+  font-size: 13px;
+  color: var(--grigio, #6b6566);
+}

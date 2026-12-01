@@ -158,6 +158,11 @@ export function cleanSite(b) {
   };
 }
 
+// Aspetto del sito: per ora solo la modalità natalizia (accesa/spenta).
+export function cleanTheme(b) {
+  return { christmas: bool(b && b.christmas, 0) === 1 };
+}
+
 export function cleanPotm(b) {
   return {
     active: bool(b.active) === 1,

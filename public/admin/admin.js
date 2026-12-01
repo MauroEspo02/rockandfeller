@@ -980,8 +980,19 @@ async function viewGratta(el) {
 function viewMore(el) {
   const s = D.site;
   const recovery = D.me.username === "admin";
+  const xmasOn = !!(D.theme && D.theme.christmas);
   el.innerHTML = `
     ${recovery ? `<p class="warn">Sei entrato con l'accesso di emergenza. Crea qui sotto un account per te e uno per il proprietario, poi usate quelli.</p>` : ""}
+    <h1 class="display">Aspetto del sito</h1>
+    <div class="card xmas-card${xmasOn ? " is-on" : ""}" id="theme">
+      <label class="toggle">
+        <input type="checkbox" name="christmas" role="switch" ${xmasOn ? "checked" : ""}>
+        <span class="toggle__track" aria-hidden="true"><span class="toggle__knob"></span></span>
+        <span class="toggle__text"><strong>Modalità natalizia</strong>
+          <small id="theme-state">${xmasOn ? "Attiva: il sito mostra neve, lucine e decorazioni" : "Spenta: il sito ha l'aspetto di sempre"}</small></span>
+      </label>
+      <p class="hint xmas-card__hint">Cambia solo l'aspetto delle pagine (home, menù, Componi tu, del mese, gratta e vinci). Prodotti, prezzi e testi restano come sono. Si salva appena tocchi l'interruttore.</p>
+    </div>
     <h1 class="display">Il locale</h1>
     <form class="card form" id="site">
       <div class="grid2">
@@ -1025,6 +1036,26 @@ function viewMore(el) {
 
     <h1 class="display">Ultime modifiche</h1>
     <ul class="card log">${D.activity.map((a) => `<li><span>${esc(D.users.find((u) => u.username === a.user)?.display_name || a.user)} ${esc(a.action)}</span><time>${timeAgo(a.ts)}</time></li>`).join("") || "<li>Ancora niente.</li>"}</ul>`;
+
+  const tc = el.querySelector("#theme");
+  const tInput = tc.querySelector('input[name="christmas"]');
+  tInput.addEventListener("change", async () => {
+    const want = tInput.checked;
+    tInput.disabled = true;
+    try {
+      D.theme = await api("PUT", "/api/admin/settings/theme", { christmas: want });
+      const on = !!D.theme.christmas;
+      tInput.checked = on;
+      tc.classList.toggle("is-on", on);
+      tc.querySelector("#theme-state").textContent = on ? "Attiva: il sito mostra neve, lucine e decorazioni" : "Spenta: il sito ha l'aspetto di sempre";
+      toast(on ? "Modalità natalizia attivata" : "Modalità natalizia spenta");
+    } catch (ex) {
+      tInput.checked = !want;
+      if (ex.message !== "401") toast(ex.message, true);
+    } finally {
+      tInput.disabled = false;
+    }
+  });
 
   const sf = el.querySelector("#site");
   sf.addEventListener("submit", async (e) => {
