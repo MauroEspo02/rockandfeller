@@ -13,6 +13,8 @@
   <link rel="preload" href="/fonts/alfa-slab-one.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/del-mese.css">
+  <link rel="stylesheet" href="/css/natale.css">
+  <script>try{if(localStorage.getItem("rf-xmas")==="1")document.documentElement.classList.add("xmas")}catch(e){}</script>
 </head>
 <body class="dm">
   <header id="sitehead" class="sitehead"></header>
@@ -47,5 +49,6 @@
     function start() { loadPublic().then(render, () => showError(main, start)); }
     start();
   </script>
+  <script type="module" src="/js/natale.js"></script>
 </body>
 </html>

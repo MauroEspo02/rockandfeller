@@ -43,6 +43,9 @@ Gira su **Cloudflare Pages + D1**, come il portfolio.
   tipo `RF-ABC234`. Alla cassa: pannello → *Gratta* → scrivi il codice → *Segna come usato*. Probabilità, vincite massime al giorno,
   giocate per telefono e validità si cambiano dalla stessa scheda. Il limite "una giocata al giorno" vale per telefono e browser:
   chi cancella i dati del browser può rigiocare, ma il tetto di vincite al giorno resta.
+- **Modalità natalizia**: pannello → *Altro* → *Aspetto del sito* → interruttore "Modalità natalizia". Si salva subito nel database
+  (solo la riga `theme` della tabella `settings`) e cambia solo l'aspetto: neve sulle parti verdi, lucine, cappello sul logo, fiocchi
+  e auguri. Prodotti e prezzi non vengono toccati. Spegnendolo il sito torna com'era. Stili in `public/css/natale.css`, decorazioni in `public/js/natale.js`.
 - **Parole arancioni** negli ingredienti: scrivile tra asterischi, es. `Porchetta *Selezione Letizia*`.
 - **Esaurito**: dal pannello, bottone "Disp./Esaurito" accanto al prezzo. Nel menù appare barrato, nel Componi tu non si può scegliere.
 - **Ingredienti nuovi nel Componi tu**: nel pannello scegli il "Disegno nel panino" (c'è l'anteprima). Per salse, formaggi e bibite scegli anche il colore.

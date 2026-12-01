@@ -50,6 +50,12 @@ export async function setSetting(env, key, value) {
     .run();
 }
 
+// Aspetto del sito (modalità natalizia). Se l'impostazione non c'è ancora, il sito resta normale.
+export async function getTheme(env) {
+  const t = await getSetting(env, "theme", null);
+  return { christmas: !!(t && t.christmas === true) };
+}
+
 export async function getSite(env) {
   return { ...DEFAULT_SITE, ...(await getSetting(env, "site", {})) };
 }
@@ -115,12 +121,13 @@ export const MAPPERS = { categories: mapCategory, items: mapItem, links: mapLink
 
 // Tutto quello che serve alle pagine pubbliche (includeHidden = true per il pannello).
 export async function loadAll(env, { includeHidden = false } = {}) {
-  const [cats, items, links, site, potm] = await Promise.all([
+  const [cats, items, links, site, potm, theme] = await Promise.all([
     env.DB.prepare("SELECT * FROM categories ORDER BY sort, id").all(),
     env.DB.prepare("SELECT * FROM items ORDER BY sort, id").all(),
     env.DB.prepare("SELECT * FROM links ORDER BY sort, id").all(),
     getSite(env),
     getSetting(env, "potm", null),
+    getTheme(env),
   ]);
   let categories = cats.results.map(mapCategory);
   let allItems = items.results.map(mapItem);
@@ -151,7 +158,7 @@ export async function loadAll(env, { includeHidden = false } = {}) {
       },
     };
   }
-  return { site, categories: fullCategories, links: allLinks, potm: potmOut };
+  return { site, theme, categories: fullCategories, links: allLinks, potm: potmOut };
 }
 
 export async function logActivity(env, user, action) {
