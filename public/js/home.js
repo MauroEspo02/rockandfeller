@@ -31,6 +31,34 @@ function renderPotm(p) {
     </a>`;
 }
 
+// Orari: ogni riga scritta nel pannello ("Mar – Ven 12:00–15:00 / 18:00–00:00") diventa giorno + fasce orarie,
+// una sotto l'altra. "Chiuso" diventa un'etichetta rossa. Una riga senza orari riconoscibili resta com'è.
+export function parseHours(text) {
+  return String(text || "")
+    .split(/\n+/)
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const m = line.match(/^(.*?)[\s:–-]*((?:\d{1,2}[:.]\d{2}|chius[oa]).*)$/i);
+      if (!m || !m[1].trim()) return { day: line, slots: [], closed: false };
+      const value = m[2].trim();
+      return { day: m[1].trim(), slots: value.split(/\s*\/\s*/).filter(Boolean), closed: /^chius/i.test(value) };
+    });
+}
+
+function renderHours(text) {
+  const rows = parseHours(text)
+    .map((r) => {
+      const dd = r.closed ? `<span class="hours__closed">Chiuso</span>` : r.slots.map((s) => `<span>${esc(s)}</span>`).join("");
+      return `<div class="hours__row${r.closed ? " is-closed" : ""}"><dt>${esc(r.day)}</dt><dd>${dd}</dd></div>`;
+    })
+    .join("");
+  return `<section class="hours" aria-label="Orari">
+    <p class="hours__title">${icon("clock")}<span>Orari</span></p>
+    <dl class="hours__list">${rows}</dl>
+  </section>`;
+}
+
 function render({ site, links, potm }) {
   $("potm").innerHTML = renderPotm(potm);
 
@@ -52,7 +80,7 @@ function render({ site, links, potm }) {
     const a = esc(site.address);
     info.push(`<p>${icon("pin")}${site.maps_url ? `<a ${linkAttrs(site.maps_url)}>${a}</a>` : `<span>${a}</span>`}</p>`);
   }
-  if (site.hours) info.push(`<p>${icon("clock")}<span>${esc(site.hours).replace(/\n/g, "<br>")}</span></p>`);
+  if (site.hours) info.push(renderHours(site.hours));
   $("info").innerHTML = info.join("");
 }
 

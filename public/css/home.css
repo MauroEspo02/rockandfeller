@@ -197,6 +197,68 @@
 .home__info a {
   text-underline-offset: 3px;
 }
+/* scheda orari: giorni a sinistra, fasce orarie una sotto l'altra, "Chiuso" in rosso */
+.hours {
+  width: min(100%, 420px);
+  background: #fff;
+  border-radius: 16px;
+  padding: var(--s4) var(--s5) var(--s2);
+  box-shadow: 0 0 0 2px var(--verde) inset, 0 6px 0 -2px rgba(21, 86, 52, 0.15);
+  text-align: left;
+}
+.hours__title {
+  margin: 0 0 var(--s1);
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1;
+  color: var(--verde);
+}
+.home__info .hours__title .icon {
+  margin: 0;
+  color: var(--rosso);
+}
+.hours__list {
+  margin: 0;
+}
+.hours__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s4);
+  padding: var(--s3) 0;
+  border-top: 1px solid var(--linea);
+}
+.hours__row:first-child {
+  border-top: 0;
+}
+.hours__row dt {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--verde-menu);
+}
+.hours__row dd {
+  margin: 0;
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  font-weight: 700;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--inchiostro);
+}
+.hours__closed {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--rosso);
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
 .home-page {
   background: var(--crema);
 }
@@ -265,7 +327,11 @@
   .home__info {
     grid-auto-flow: column;
     justify-content: center;
+    align-items: start;
     gap: var(--s6);
+  }
+  .hours {
+    width: 360px;
   }
 }
 
@@ -338,6 +404,27 @@
   }
   .home__info .icon {
     color: var(--arancio);
+  }
+  /* sul pannello verde del PC la scheda orari diventa trasparente */
+  .hours {
+    width: 380px;
+    max-width: 100%;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28) inset;
+  }
+  .hours__title,
+  .hours__row dt,
+  .hours__row dd {
+    color: #fff;
+  }
+  .home__info .hours__title .icon {
+    color: var(--arancio);
+  }
+  .hours__row {
+    border-top-color: rgba(255, 255, 255, 0.18);
+  }
+  .hours__closed {
+    background: var(--rosso-logo);
   }
   .home__main {
     display: flex;
